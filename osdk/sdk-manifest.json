@@ -1,0 +1,86 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isic-331-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsic3311",
+  "ontologySha256": "ba0d5650f5370e8e34cd059c61c2981fc7a3ea050c00590d31100b67e60d11b1",
+  "ontologyMetadataSha256": "900dab248b5441c3214c7ca5d07d6fefc54a67163b47ade32e34833ae34147bf",
+  "sdkTreeSha256": "95728f62319d365746406947b7f61762caccf992f1bb53088080ffbbd2d72130",
+  "fileCount": 19,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "b7c15394043a38a8a551676eb3835941297c97a2dca1489b9b6de2036796039a"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "997bc6b0c51557a1f054c27334d86eb731bb478ff35087f78f8ca6d5b84c6c2b"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "c529c407b39df62dc379fb35c3817bdda99d283f3e5679edf3a37b3d59dc896c"
+    },
+    {
+      "path": "sdk/ontology/actions/evaluateSafetyGate.ts",
+      "sha256": "ea684238fa4e161710f86af35c8563da0c7e806153d7eb7c8dff5d65362d4ffd"
+    },
+    {
+      "path": "sdk/ontology/actions/logCoordinationEvent.ts",
+      "sha256": "1ce5e00b1fb083f1042335a8cdb3cfb0bf3b3440f8d9164140380a5923c307ed"
+    },
+    {
+      "path": "sdk/ontology/actions/proposeRepairPlan.ts",
+      "sha256": "79569f4ff71f69a3ac86611577e4be6bae03291063d3a480036826a8152ba8f4"
+    },
+    {
+      "path": "sdk/ontology/actions/registerOperatorIdentity.ts",
+      "sha256": "56d34ef9d0140f40981d2a5dddd65d251e105f92a8e161e175051bdbf2ec21ee"
+    },
+    {
+      "path": "sdk/ontology/actions/scheduleRepairWindow.ts",
+      "sha256": "7fa8c19b787a9872dfba550edb89803fa828b88114a9a331fd5010136623112a"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "342c2d4dd277b44b32314a222240726697e3762cdb22a329bc0069c58f3394df"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "f19c9705e4374a243407b84f3b4ab61492e73c7bcdb9c694b40745463862f2a0"
+    },
+    {
+      "path": "sdk/ontology/objects/CoordinationLogEntry.ts",
+      "sha256": "18b25abd1ce4b4ea1dc2c58d99a4549bd2df8c0bc9251c27e9274c5d9f1907d8"
+    },
+    {
+      "path": "sdk/ontology/objects/MetalProductAsset.ts",
+      "sha256": "4c03e77202c1daa781cacbf2e4c39f1d09c90a6bb17f852e98fb82178872286b"
+    },
+    {
+      "path": "sdk/ontology/objects/OperatorIdentity.ts",
+      "sha256": "ffdd673a83b6e11341b2a1532db9286f74af95afdfedb83bbf2bf071bbbd0747"
+    },
+    {
+      "path": "sdk/ontology/objects/RepairProposal.ts",
+      "sha256": "26b72663a33e2daa23b3aaeaa1a241c5e684f5c6f822ddf54b44c3f7bfda18fd"
+    },
+    {
+      "path": "sdk/ontology/objects/RepairWorkOrder.ts",
+      "sha256": "a47c773717ae7b33744b5989443d878620a33c165855dcdb0804f9c899b2a1b5"
+    },
+    {
+      "path": "sdk/ontology/objects/SafetyGateRecord.ts",
+      "sha256": "f23a6917b49a9c7bd7fd2578502059deb088e8fabfb1a38833e9e73ad7d3444e"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isic-3311
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.fabricatedmetalrepairops.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isic-3311")
+  (:iri-base "https://itonami.cloud/ns/fabricated-metal-repair-ops#")
+
+  (class :fabricated-metal-repair-ops/RepairWorkOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:fabricated-metal-repair-ops/DomainGovernedArtifact])
+    (:primary-key :fabricated-metal-repair-ops/entityId)
+    (:required [:fabricated-metal-repair-ops/entityId :fabricated-metal-repair-ops/workOrderCode :fabricated-metal-repair-ops/scopeDescription :fabricated-metal-repair-ops/status :fabricated-metal-repair-ops/priority])
+    (:invariant "Every RepairProposal must pass through at least one SafetyGateRecord before its status can advance beyond proposed; no proposal may bypass t")
+    (:meaning "Governance gatekeeper that enforces closed-op-allowlist, equipment-verification, legal-basis and unresolved-concern hard gates on all repair"))
+
+  (class :fabricated-metal-repair-ops/MetalProductAsset
+    (:extends [:kotoba/Resource])
+    (:implements [:fabricated-metal-repair-ops/DomainGovernedArtifact])
+    (:primary-key :fabricated-metal-repair-ops/entityId)
+    (:required [:fabricated-metal-repair-ops/entityId :fabricated-metal-repair-ops/assetTag :fabricated-metal-repair-ops/productCategory :fabricated-metal-repair-ops/materialGrade :fabricated-metal-repair-ops/isPressureVessel :fabricated-metal-repair-ops/lastInspectionDate :fabricated-metal-repair-ops/operatingHours])
+    (:invariant "No ActionType in this ontology may directly invoke equipment control or issue a return-to-service authorization; all effects are propose, sc")
+    (:meaning "System boundary definition ensuring the actor holds no repair-equipment control authority and no return-to-service sign-off authority."))
+
+  (class :fabricated-metal-repair-ops/RepairProposal
+    (:extends [:kotoba/Resource])
+    (:implements [:fabricated-metal-repair-ops/DomainGovernedArtifact])
+    (:primary-key :fabricated-metal-repair-ops/entityId)
+    (:required [:fabricated-metal-repair-ops/entityId :fabricated-metal-repair-ops/proposalText :fabricated-metal-repair-ops/estimatedDurationHours :fabricated-metal-repair-ops/estimatedMaterialCost :fabricated-metal-repair-ops/requiresWeldQualification :fabricated-metal-repair-ops/governorDecision :fabricated-metal-repair-ops/proposedAt])
+    (:invariant "CoordinationLogEntry records are append-only; once written, no property of an existing log entry may be modified or deleted.")
+    (:meaning "Append-only coordination log ensuring traceability of all governance decisions, scheduling changes and notification dispatches."))
+
+  (class :fabricated-metal-repair-ops/SafetyGateRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:fabricated-metal-repair-ops/DomainGovernedArtifact])
+    (:primary-key :fabricated-metal-repair-ops/entityId)
+    (:required [:fabricated-metal-repair-ops/entityId :fabricated-metal-repair-ops/gateType :fabricated-metal-repair-ops/gateOutcome :fabricated-metal-repair-ops/gateDetail :fabricated-metal-repair-ops/evaluatedAt :fabricated-metal-repair-ops/isBlocking])
+    (:invariant "Any MetalProductAsset with isPressureVessel=true must have a SafetyGateRecord of type legal-basis before its associated RepairWorkOrder can")
+    (:meaning "Safety classification flag identifying assets that require special inspection protocols under pressure-vessel and boiler regulations."))
+
+  (class :fabricated-metal-repair-ops/OperatorIdentity
+    (:extends [:kotoba/Resource])
+    (:implements [:fabricated-metal-repair-ops/DomainGovernedArtifact])
+    (:primary-key :fabricated-metal-repair-ops/entityId)
+    (:required [:fabricated-metal-repair-ops/entityId :fabricated-metal-repair-ops/operatorName :fabricated-metal-repair-ops/qualificationLevel :fabricated-metal-repair-ops/certifications :fabricated-metal-repair-ops/isActive :fabricated-metal-repair-ops/registeredAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A coordination record for the qualified operator who runs the repair shop, holding identity and qualification metadata -- not equipment control authority."))
+
+  (class :fabricated-metal-repair-ops/CoordinationLogEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:fabricated-metal-repair-ops/DomainGovernedArtifact])
+    (:primary-key :fabricated-metal-repair-ops/entityId)
+    (:required [:fabricated-metal-repair-ops/entityId :fabricated-metal-repair-ops/eventType :fabricated-metal-repair-ops/eventPayload :fabricated-metal-repair-ops/actorId :fabricated-metal-repair-ops/loggedAt])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "An append-only audit ledger entry recording a coordination event -- proposal generation, gate evaluation, scheduling change or notification dispatch."))
+
+  (relation :fabricated-metal-repair-ops/workOrderCoversAsset
+    (:from :fabricated-metal-repair-ops/RepairWorkOrder)
+    (:to :fabricated-metal-repair-ops/MetalProductAsset)
+    (:foreign-key :fabricated-metal-repair-ops/entityId))
+
+  (relation :fabricated-metal-repair-ops/proposalForWorkOrder
+    (:from :fabricated-metal-repair-ops/RepairProposal)
+    (:to :fabricated-metal-repair-ops/RepairWorkOrder)
+    (:foreign-key :fabricated-metal-repair-ops/entityId))
+
+  (relation :fabricated-metal-repair-ops/gateEvaluatesProposal
+    (:from :fabricated-metal-repair-ops/SafetyGateRecord)
+    (:to :fabricated-metal-repair-ops/RepairProposal)
+    (:foreign-key :fabricated-metal-repair-ops/entityId))
+
+  (relation :fabricated-metal-repair-ops/operatorOwnsWorkOrder
+    (:from :fabricated-metal-repair-ops/OperatorIdentity)
+    (:to :fabricated-metal-repair-ops/RepairWorkOrder)
+    (:foreign-key :fabricated-metal-repair-ops/entityId))
+
+  (relation :fabricated-metal-repair-ops/logRecordsGate
+    (:from :fabricated-metal-repair-ops/CoordinationLogEntry)
+    (:to :fabricated-metal-repair-ops/SafetyGateRecord)
+    (:foreign-key :fabricated-metal-repair-ops/entityId))
+
+  (action :fabricated-metal-repair-ops/propose-repair-plan
+    (:target :fabricated-metal-repair-ops/RepairProposal)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Generate a proposal-only repair plan for a work order via the Repair Advisor, producing a proposal artifact with recommended steps, materials and duration estimates."))
+
+  (action :fabricated-metal-repair-ops/evaluate-safety-gate
+    (:target :fabricated-metal-repair-ops/SafetyGateRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Run a governor gate evaluation (equipment-verification, legal-basis or unresolved-concern) against a pending repair proposal and record the outcome."))
+
+  (action :fabricated-metal-repair-ops/schedule-repair-window
+    (:target :fabricated-metal-repair-ops/RepairWorkOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Update the scheduling status of a work order to reflect a proposed repair window, advancing it from proposed to scheduled."))
+
+  (action :fabricated-metal-repair-ops/register-operator-identity
+    (:target :fabricated-metal-repair-ops/OperatorIdentity)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Create or update an operator identity record with qualification metadata and certification details for the repair shop coordination system."))
+
+  (action :fabricated-metal-repair-ops/log-coordination-event
+    (:target :fabricated-metal-repair-ops/CoordinationLogEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable audit entry to the coordination ledger recording a system or operator event for traceability."))
+
+)
