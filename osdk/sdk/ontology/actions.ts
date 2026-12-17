@@ -1,5 +1,3 @@
-export { evaluateSafetyGate } from './actions/evaluateSafetyGate.js';
-export { logCoordinationEvent } from './actions/logCoordinationEvent.js';
-export { proposeRepairPlan } from './actions/proposeRepairPlan.js';
-export { registerOperatorIdentity } from './actions/registerOperatorIdentity.js';
-export { scheduleRepairWindow } from './actions/scheduleRepairWindow.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

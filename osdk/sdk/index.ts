@@ -1,22 +1,16 @@
-export {
-  evaluateSafetyGate,
-  logCoordinationEvent,
-  proposeRepairPlan,
-  registerOperatorIdentity,
-  scheduleRepairWindow,
-} from './ontology/actions.js';
+export { confirmTaxonomyScheme, recordCrosswalkEdge, registerConceptNode } from './ontology/actions.js';
 export * as $Actions from './ontology/actions.js';
 export {} from './ontology/agents.js';
 export * as $Agents from './ontology/agents.js';
 export { DomainGovernedArtifact } from './ontology/interfaces.js';
 export * as $Interfaces from './ontology/interfaces.js';
 export {
-  CoordinationLogEntry,
-  MetalProductAsset,
-  OperatorIdentity,
-  RepairProposal,
-  RepairWorkOrder,
-  SafetyGateRecord,
+  RepositoryAnchor,
+  Isic3311ConceptNode,
+  Isic3311CrosswalkEdge,
+  Isic3311Receipt,
+  Isic3311SchemeEntry,
+  BunruiTaikeiScheme,
 } from './ontology/objects.js';
 export * as $Objects from './ontology/objects.js';
 export {} from './ontology/queries.js';
